@@ -149,7 +149,9 @@ const cats=[
   ["ft-choc","toast-nutella","فرنش توست شوكولاتة وتوت مشكّل","Chocolate & Mixed Berry French Toast",35,"بريوش مع شوكولاتة وتوت مشكّل.","Brioche with chocolate and mixed berries."]]},
  {id:"extras",ar:"الإضافات",en:"Add-ons",items:[
   ["foam","soon","فوم","Foam",3,"طبقة فوم تضيفها لأي مشروب.","A foam topping for any drink."],
-  ["milk","soon","حليب إضافي","Extra Milk",3,"حليب إضافي لمشروبك.","Extra milk for your drink."]]}
+  ["milk","soon","حليب إضافي","Extra Milk",3,"حليب إضافي لمشروبك.","Extra milk for your drink."],
+  ["coconut-milk","soon","حليب جوز الهند","Coconut Milk",4,"بدّل الحليب بحليب جوز الهند.","Swap to coconut milk."],
+  ["almond-milk","soon","حليب اللوز","Almond Milk",4,"بدّل الحليب بحليب اللوز.","Swap to almond milk."]]}
 ];
 const all=[];cats.forEach((c,ci)=>c.items.forEach(i=>all.push({i,ci})));
 let lang="ar";try{lang=localStorage.getItem("rq-lang")||"ar"}catch(e){}
