@@ -250,12 +250,7 @@ function draw(t){
   const g=sx2.createRadialGradient(gx,gy,0,gx,gy,Math.max(W,H)*.75);
   g.addColorStop(0,dk?"rgba(255,170,90,.32)":"rgba(255,228,170,.55)");g.addColorStop(.4,dk?"rgba(214,140,70,.12)":"rgba(255,214,150,.18)");g.addColorStop(1,"rgba(255,214,150,0)");
   sx2.fillStyle=g;sx2.fillRect(0,0,W,H);
-  // god rays
-  sx2.save();sx2.translate(gx,gy);
-  for(let r=0;r<5;r++){const an=1.9+r*.16+Math.sin(t*.0003+r)*.02;sx2.rotate(0);
-    const rg=sx2.createLinearGradient(0,0,Math.cos(an)*H*1.4,Math.sin(an)*H*1.4);rg.addColorStop(0,dk?"rgba(255,190,120,.045)":"rgba(255,236,200,.16)");rg.addColorStop(1,"rgba(255,236,200,0)");
-    sx2.fillStyle=rg;sx2.beginPath();sx2.moveTo(0,0);sx2.lineTo(Math.cos(an-.035)*H*1.6,Math.sin(an-.035)*H*1.6);sx2.lineTo(Math.cos(an+.035)*H*1.6,Math.sin(an+.035)*H*1.6);sx2.fill()}
-  sx2.restore();
+
   motes.forEach(p=>{if(!reduce){p.y-=p.v*.0004;p.x+=Math.sin(t*.0006+p.p)*.00025;if(p.y<-.02){p.y=1.02;p.x=Math.random()}}
     const tw=.35+.35*Math.sin(t*.002+p.p);sx2.fillStyle=dk?`rgba(255,200,130,${tw*.8})`:`rgba(255,240,205,${tw})`;sx2.beginPath();sx2.arc(p.x*W,p.y*H,p.r,0,6.28);sx2.fill()});
   if(!reduce)requestAnimationFrame(draw);
