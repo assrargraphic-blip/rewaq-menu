@@ -67,6 +67,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .it img{max-width:100%;max-height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 18px 22px rgba(62,47,37,.18))}
 .it.c img{animation:float 6s ease-in-out infinite}
 @keyframes float{50%{translate:0 -10px}}
+.list{width:100%;align-self:center;display:grid;color:var(--ink);font-size:clamp(17px,calc(var(--w)*.062),25px)}
+.list>span{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:.62em 2px;border-bottom:1px solid rgba(176,141,87,.35)}
+.list>span:last-child{border:0}
+.list>span>span:last-child{flex:none;font-size:13px;color:var(--soft)}
+.list b{font:600 30px/1 "Cormorant Garamond",serif;color:var(--gold)}
 .it:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:24px}
 </style>
 <main class="stage" id="stage" aria-roledescription="carousel">
@@ -112,46 +117,44 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 const FO=["إضافات: فوم +3، حليب إضافي +3 ر.س","Add-ons: foam +3, extra milk +3 SAR"];
 const cats=[
  {id:"esp",ar:"قهوة الإسبريسو",en:"Espresso Bar",items:[
-  ["espresso","espresso","إسبريسو (سنقل)","Espresso (Single)",12,"جرعة مركّزة بكريمة ذهبية.","A concentrated shot with golden crema."],
-  ["macchiato","macchiato","ماكياتو","Macchiato",13,"إسبريسو مع لمسة رغوة حليب ناعمة.","Espresso marked with silky foam."],
-  ["cortado","cortado","كورتادو","Cortado",14,"إسبريسو وحليب مبخّر بنسبة متوازنة.","Equal parts espresso and steamed milk."],
-  ["americano","americano","أمريكانو","Americano",15,"إسبريسو مع ماء حار.","Espresso lengthened with hot water."],
-  ["cappuccino","cappuccino","كابتشينو","Cappuccino",16,"رغوة كثيفة ورشّة كاكاو.","Thick foam finished with cocoa dust."],
-  ["flatwhite","flatwhite","فلات وايت","Flat White",16,"إسبريسو مع حليب مخملي ورسمة لاتيه.","Espresso with velvety micro-foam."],
-  ["latte","latte","لاتيه","Latte",18,"إسبريسو مع حليب كريمي ناعم.","Espresso with creamy steamed milk."],
-  ["salted","salted-caramel","سولتد كراميل","Salted Caramel",21,"إسبريسو وحليب مبخّر بالكراميل المملح.","Espresso and steamed milk with salted caramel."]]},
+  ["espresso","rewaq-menu-update/espresso-cup","إسبريسو","Espresso",12,"جرعة مركّزة بكريمة ذهبية.","A concentrated shot with golden crema."],
+  ["macchiato","rewaq-menu-update/macchiato-cup","ماكياتو","Macchiato",13,"إسبريسو مع لمسة رغوة حليب ناعمة.","Espresso marked with silky foam."],
+  ["cortado","rewaq-menu-update/cortado-cup","كورتادو","Cortado",14,"إسبريسو وحليب مبخّر بنسبة متوازنة.","Equal parts espresso and steamed milk."],
+  ["americano","drip","أمريكانو","Americano",15,"إسبريسو مع ماء حار.","Espresso lengthened with hot water."],
+  ["cappuccino","rewaq-menu-update/cappuccino-cup","كابتشينو","Cappuccino",16,"رغوة كثيفة ورشّة كاكاو.","Thick foam finished with cocoa dust."],
+  ["flatwhite","rewaq-menu-update/flatwhite-cup","فلات وايت","Flat White",16,"إسبريسو مع حليب مخملي ورسمة لاتيه.","Espresso with velvety micro-foam."],
+  ["latte","rewaq-menu-update/latte-cup","لاتيه","Latte",18,"إسبريسو مع حليب كريمي ناعم.","Espresso with creamy steamed milk."],
+  ["salted","rewaq-menu-update/salted-caramel-cup","سولتد كراميل","Salted Caramel",21,"إسبريسو وحليب مبخّر بالكراميل المملح.","Espresso and steamed milk with salted caramel."]]},
  {id:"drip",ar:"القهوة المقطّرة",en:"Filter Coffee",items:[
   ["cotd","drip","قهوة اليوم (إثيوبي)","Coffee of the Day (Ethiopian)",11,"قهوة مقطّرة من المحصول الإثيوبي.","Filter coffee from an Ethiopian origin."],
   ["v60-eth","drip","V60 إثيوبي","V60 Ethiopian",18,"تحضير يدوي بنكهات فاكهية مشرقة.","Hand-poured, bright and fruity."],
   ["v60-col","drip","V60 كولومبي","V60 Colombian",18,"تحضير يدوي بقوام متوازن وحلاوة.","Hand-poured, balanced and sweet."],
-  ["v60-yem","drip","V60 يمني","V60 Yemeni",20,"تحضير يدوي من محصول يمني مميز.","Hand-poured from a Yemeni origin."],
+  ["v60-yem","drip","V60 يمني حراز","V60 Yemeni Haraz",20,"تحضير يدوي من محصول حراز اليمني.","Hand-poured from Haraz, Yemen."],
   ["v60-coco","drip","V60 كوكونت","V60 Coconut",22,"قهوة مقطّرة بلمسة جوز الهند.","Filter coffee with a touch of coconut."]]},
  {id:"cold",ar:"القهوة الباردة",en:"Iced Coffee",items:[
   ["iced-cotd","iced-drip","قهوة اليوم باردة (إثيوبي)","Iced Coffee of the Day (Ethiopian)",11,"قهوة مقطّرة من المحصول الإثيوبي على الثلج.","Ethiopian filter coffee over ice."],
   ["iv60-eth","iced-americano","V60 إثيوبي بارد","Iced V60 Ethiopian",18,"تحضير يدوي على الثلج بنكهات فاكهية مشرقة.","Hand-poured over ice, bright and fruity."],
   ["iv60-col","iced-drip","V60 كولومبي بارد","Iced V60 Colombian",18,"تحضير يدوي على الثلج بقوام متوازن.","Hand-poured over ice, balanced and sweet."],
-  ["iv60-yem","iced-americano","V60 يمني بارد","Iced V60 Yemeni",20,"تحضير يدوي على الثلج من محصول يمني.","Hand-poured over ice from a Yemeni origin."],
+  ["iv60-yem","iced-americano","V60 يمني حراز بارد","Iced V60 Yemeni Haraz",20,"تحضير يدوي على الثلج من محصول حراز اليمني.","Hand-poured over ice, from Haraz, Yemen."],
   ["iv60-coco","iced-drip","V60 كوكونت بارد","Iced V60 Coconut",22,"قهوة مقطّرة على الثلج بلمسة جوز الهند.","Iced filter coffee with a touch of coconut."],
   ["iced-americano","iced-americano-cup","أمريكانو بارد","Iced Americano",15,"إسبريسو على الثلج.","Espresso poured over ice."],
   ["iced-salted","iced-salted-caramel","سولتد كراميل بارد","Iced Salted Caramel",21,"إسبريسو وحليب بارد بالكراميل المملح على الثلج.","Iced espresso and milk with salted caramel."]]},
  {id:"sig",ar:"مشروبات السقنتشر",en:"Signature Drinks",items:[
-  ["amber","orange","أمبر بلانك","Amber Blanc",22,"قهوة باردة مع كريمة وشريحة برتقال مكرملة.","Iced coffee, cream and a candied orange slice."],
+  ["amber","rewaq-menu-update/amber-blanc-white","أمبر بلانك","Amber Blanc",22,"قهوة باردة مع كريمة وشريحة برتقال مجففة وعود قرفة.","Iced coffee with cream, a dried orange slice and a cinnamon stick."],
   ["freddo","coldbrew","فريدو إسبريسو","Freddo Espresso",14,"إسبريسو مخفوق بارد.","Shaken iced espresso.",["بفوم أو بدون فوم","With or without foam"]],
-  ["og-matcha","matcha","أو جي ماتشا","OG Matcha",22,"ماتشا مثلّجة كلاسيكية.","Classic iced matcha.",["بفوم أو سادة","With foam or plain"]],
-  ["bday-matcha","bday-matcha","بيرثداي ماتشا","Birthday Matcha",29,"ماتشا مثلّجة مع كريمة وحبيبات ملونة.","Iced matcha with cream and sprinkles.",["بفوم أو سادة","With foam or plain"]],
+  ["og-matcha","rewaq-menu-update/og-matcha-flowers","أو جي ماتشا","OG Matcha",22,"ماتشا مثلّجة بطبقة كريمة وزهور.","Iced matcha topped with cream and flowers.",["بفوم أو سادة","With foam or plain"]],
   ["icedtea","icedtea","آيس تي","Iced Tea",15,"شاي مثلّج منعش.","Refreshing iced tea."],
   ["hibiscus","hibiscus","كركديه","Hibiscus",14,"كركديه بارد منعش.","Chilled hibiscus."]]},
  {id:"sweet",ar:"الحلى",en:"Desserts",items:[
-  ["cacao","cheesecake","كاكاو كلاود","Cacao Cloud",31,"طبقات شوكولاتة كريمية مع كريمة وكاكاو.","Creamy chocolate layers, cream and cocoa."],
-  ["toffee","pudding","توفي ديت","Toffee Date",28,"قطع كيك التمر بصوص التوفي واللوز.","Date cake bites with toffee sauce and almonds."],
-  ["hazel","hazel-heart","هيزل هارت","Hazel Heart",26,"كيكة شوكولاتة دافئة بصوص البندق والمكسرات.","Warm chocolate cake with hazelnut sauce and nuts."],
-  ["ft-pecan","toast-pecan","فرنش توست بيكان","Pecan French Toast",30,"بريوش محمّص مع صوص الكراميل والبيكان والتوت.","Brioche with caramel, pecans and berries."],
-  ["ft-choc","toast-nutella","فرنش توست شوكولاتة وتوت مشكّل","Chocolate & Mixed Berry French Toast",35,"بريوش مع شوكولاتة وتوت مشكّل.","Brioche with chocolate and mixed berries."]]},
+  ["cacao","cheesecake","كاكاو كلاود","Cacao Cloud",26,"طبقات شوكولاتة كريمية مع كريمة وكاكاو.","Creamy chocolate layers, cream and cocoa."],
+  ["madrid","rewaq-menu-update/cheesecake-madrid","تشيز كيك مدريد","Madrid Cheesecake",26,"تشيز كيك مخبوز بصوص الشوكولاتة والفتات المقرمش.","Baked cheesecake with chocolate sauce and crunchy crumbs."],
+  ["toffee","pudding","توفي ديت","Toffee Date",25,"قطع كيك التمر بصوص التوفي واللوز.","Date cake bites with toffee sauce and almonds."],
+  ["hazel","hazel-heart","هيزل هارت","Hazel Heart",22,"كيكة شوكولاتة دافئة بصوص البندق والمكسرات.","Warm chocolate cake with hazelnut sauce and nuts."],
+  ["ft-pecan","toast-pecan","فرنش توست بيكان","Pecan French Toast",27,"بريوش محمّص مع صوص الكراميل والبيكان والتوت.","Brioche with caramel, pecans and berries."],
+  ["ft-choc","toast-nutella","فرنش توست شوكولاتة وتوت مشكّل","Chocolate & Mixed Berry French Toast",30,"بريوش مع شوكولاتة وتوت مشكّل.","Brioche with chocolate and mixed berries."]]},
  {id:"extras",ar:"الإضافات",en:"Add-ons",items:[
-  ["foam","soon","فوم","Foam",3,"طبقة فوم تضيفها لأي مشروب.","A foam topping for any drink."],
-  ["milk","soon","حليب إضافي","Extra Milk",3,"حليب إضافي لمشروبك.","Extra milk for your drink."],
-  ["coconut-milk","soon","حليب جوز الهند","Coconut Milk",4,"بدّل الحليب بحليب جوز الهند.","Swap to coconut milk."],
-  ["almond-milk","soon","حليب اللوز","Almond Milk",4,"بدّل الحليب بحليب اللوز.","Swap to almond milk."]]}
+  ["addons",null,"الإضافات","Add-ons",null,"تُضاف لأي مشروب.","Add to any drink.",null,[
+   ["فوم","Foam",3],["حليب إضافي","Extra Milk",3],["حليب جوز الهند","Coconut Milk",4],["حليب اللوز","Almond Milk",4]]]]}
 ];
 const all=[];cats.forEach((c,ci)=>c.items.forEach(i=>all.push({i,ci})));
 let lang="ar";try{lang=localStorage.getItem("rq-lang")||"ar"}catch(e){}
@@ -160,7 +163,7 @@ const $=id=>document.getElementById(id);
 const track=$("track"),stage=$("stage"),info=$("info"),tabs=$("tabs"),dots=$("dots");
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-track.innerHTML=all.map((a,k)=>`<button class="it" data-k="${k}" tabindex="-1"><img src="${a.i[1]}.webp" alt="" loading="${k<5?"eager":"lazy"}"></button>`).join("");
+track.innerHTML=all.map((a,k)=>`<button class="it" data-k="${k}" tabindex="-1">${a.i[1]?`<img src="${a.i[1]}.webp" alt="" loading="${k<5?"eager":"lazy"}">`:`<span class="list"></span>`}</button>`).join("");
 const els=[...track.children];
 
 function layout(){
@@ -176,7 +179,8 @@ function layout(){
     const x=dir*(s*near*gap+s*Math.max(0,ad-1)*gap*.55);
     const rot=-dir*s*near*42,z=-near*w*.55-Math.max(0,ad-1)*w*.25,sc=1-near*.12;
     el.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${rot}deg) scale(${sc})`;
-    el.style.opacity=Math.max(0,1-near*.22-Math.max(0,ad-1)*.3);
+    const toList=Math.min(1,Math.abs(all.length-1-pos));
+    el.style.opacity=all[k].i[8]?Math.max(0,1-ad*1.6):Math.max(0,1-near*.22-Math.max(0,ad-1)*.3)*toList;
     el.style.zIndex=100-Math.round(ad*10);
     el.classList.toggle("c",ad<.5);
   });
@@ -185,19 +189,20 @@ function details(){
   const k=Math.round(pos);if(k===shown)return;shown=k;
   const {i,ci}=all[k],c=cats[ci],ar=lang=="ar";
   const arrow=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="${d}"/></svg>`;
-  info.innerHTML=`<div class="cat swap">${ar?c.ar:c.en.toUpperCase()}</div>
+  info.innerHTML=`${i[8]?"":`<div class="cat swap">${ar?c.ar:c.en.toUpperCase()}</div>`}
    <div class="name swap"><button class="arr" id="prev" aria-label="${ar?"السابق":"Previous"}">${arrow("M15 5l-7 7 7 7")}</button>
     <h1>${ar?i[2]:i[3]}</h1>
     <button class="arr" id="next" aria-label="${ar?"التالي":"Next"}">${arrow("M9 5l7 7-7 7")}</button></div>
    <div class="en lat swap">${ar?i[3]:i[2]}</div>
-   <p class="desc swap">${ar?i[5]:i[6]}${i[7]?` · <span class="opt">${ar?i[7][0]:i[7][1]}</span>`:c.note?` · <span class="opt">${ar?c.note[0]:c.note[1]}</span>`:""}</p>
-   <div class="price swap"><b>${i[4]}</b><span>${ar?"ر.س":"SAR"}</span></div>`;
+   ${i[8]?"":`<div class="price swap"><b>${i[4]}</b><span>${ar?"ر.س":"SAR"}</span></div>`}`;
   $("prev").onclick=()=>go(Math.round(target)-1);$("next").onclick=()=>go(Math.round(target)+1);
   [...tabs.children].forEach((t,n)=>t.classList.toggle("on",n==ci));
   tabs.children[ci].scrollIntoView({block:"nearest",inline:"center"});
   const first=all.findIndex(a=>a.ci==ci);
   dots.innerHTML=c.items.map((_,n)=>`<span class="dot${first+n==k?" on":""}"></span>`).join("");
-  els.forEach((el,n)=>{el.tabIndex=n==k?0:-1;el.setAttribute("aria-label",ar?all[n].i[2]:all[n].i[3])});
+  els.forEach((el,n)=>{el.tabIndex=n==k?0:-1;const t=all[n].i,L=t[8];
+    el.setAttribute("aria-label",(ar?t[2]:t[3])+(L?": "+L.map(x=>(ar?x[0]:x[1])+" "+x[2]).join(", "):""));
+    if(L)el.firstElementChild.innerHTML=L.map(x=>`<span><span>${ar?x[0]:x[1]}</span><span><b>${x[2]}</b> ${ar?"ر.س":"SAR"}</span></span>`).join("")});
 }
 function go(k){target=Math.max(0,Math.min(all.length-1,k))}
 function loop(){
