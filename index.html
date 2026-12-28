@@ -163,7 +163,7 @@ const $=id=>document.getElementById(id);
 const track=$("track"),stage=$("stage"),info=$("info"),tabs=$("tabs"),dots=$("dots");
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-track.innerHTML=all.map((a,k)=>`<button class="it" data-k="${k}" tabindex="-1">${a.i[1]?`<img src="${a.i[1]}.webp" alt="" loading="${k<5?"eager":"lazy"}">`:`<span class="list"></span>`}</button>`).join("");
+track.innerHTML=all.map((a,k)=>`<button class="it" data-k="${k}" tabindex="-1">${a.i[1]?`<img src="${a.i[1]}.webp?v=2" alt="" loading="${k<5?"eager":"lazy"}">`:`<span class="list"></span>`}</button>`).join("");
 const els=[...track.children];
 
 function layout(){
